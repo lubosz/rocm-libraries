@@ -106,7 +106,6 @@ endif()
 
 find_package(libdivide QUIET)
 if(NOT libdivide_FOUND)
-if(ROCROLLER_ENABLE_FETCH)
     FetchContent_Declare(
         libdivide
         GIT_REPOSITORY https://github.com/ridiculousfish/libdivide.git
@@ -114,9 +113,6 @@ if(ROCROLLER_ENABLE_FETCH)
     )
     FetchContent_MakeAvailable(libdivide)
     set_property(DIRECTORY ${libdivide_SOURCE_DIR} PROPERTY EXCLUDE_FROM_ALL ON)
-    else()
-        message(FATAL_ERROR "Failed to find libdivide")
-    endif()
 endif()
 
 find_package(msgpack-cxx CONFIG)
