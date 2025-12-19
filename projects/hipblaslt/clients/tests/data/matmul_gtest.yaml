@@ -132,18 +132,28 @@ Tests:
   alpha: 2
   beta: 3
 
-- name: matmul_grid_limit_single
-  category: pre_checkin
+- name: matmul_grid_limit_real
+  category: nightly
   function:
-    matmul: *single_precision
-  matrix_size: *grid_limit_matrix_size_single
+    matmul: *real_precisions
+  matrix_size: *grid_limit_matrix_size_real
+  transA_transB: *transA_transB_range
+  alpha: 1
+  beta: 0
+  gpu_arch: '120[0-1]'
+
+- name: matmul_grid_limit_real_1b
+  category: nightly
+  function:
+    matmul: *real_precisions_1b
+  matrix_size: *grid_limit_matrix_size_real
   transA_transB: *transA_transB_range
   alpha: 1
   beta: 0
   gpu_arch: '120[0-1]'
 
 - name: matmul_grid_limit_double
-  category: pre_checkin
+  category: nightly
   function:
     matmul: *double_precision
   matrix_size: *grid_limit_matrix_size_double
